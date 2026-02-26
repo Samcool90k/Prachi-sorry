@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Prachi 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Comic Sans MS', cursive;
+  text-align:center;
+  background: linear-gradient(45deg,#ff9a9e,#fad0c4,#ffdde1);
+  overflow:hidden;
+  color:white;
+}
+
+.page{ display:none; padding:50px 20px; }
+.active{ display:block; }
+
+button{
+  padding:15px 30px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+  background:#ff2e63;
+  color:white;
+  cursor:pointer;
+  margin:15px;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff0055;
+  transform:scale(1.1);
+}
+
+h1{ text-shadow:2px 2px 10px #ff007f; }
+
+p{
+  font-size:20px;
+  max-width:800px;
+  margin:auto;
+}
+
+.emoji{ font-size:35px; }
+
+/* Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0) rotate(0deg); opacity:1;}
+  100%{transform:translateY(-100vh) rotate(360deg); opacity:0;}
+}
+
+/* Ring animation */
+.ring{
+  font-size:60px;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%{ transform:scale(1);}
+  50%{ transform:scale(1.2);}
+  100%{ transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/rtOvBOTyX00?autoplay=1&loop=1&playlist=rtOvBOTyX00"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+<h1>💖 Hey Prachi 💖</h1>
+<div class="emoji">🥺💘🌸💕✨</div>
+<button onclick="nextPage(2)">Welcome To My Heartt 💓</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+<div class="emoji">🥺💞😔💖🌹💫</div>
+<p>
+Sorry bubu meri jaan kuchupuchu rasmalai polu meri zindagi meri jigar ki challi 🥺💖  
+Bhot pareshan kia h kal se maine aapko 😔  
+Ab nahi karunga… maaf krdoo 🤧  
+I love you so much out of the universe 🌌  
+More than the galaxy ✨  
+More than anyone 💘  
+</p>
+<button onclick="nextPage(3)">Next 💕</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+<div class="emoji">🤗💑💞💖</div>
+
+<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="250">
+
+<p>
+Meri zindagi ka sabse khubsurat hisaab tum ho 💖  
+Meri zindagi ka pehla aakhiri niwala tum 🥰  
+Meri zindagi sawar tumse jaati h  
+Meri zindagi bigad tumse jaati h 💫  
+Tumse itna pyaar krte h ki lagta h hawayein bhi ab humme ched kr jaati h 💕  
+
+Bhale hi bekaar hu  
+Bhale hi nakaaar hu  
+Bhale hi behooda hu  
+Bhale hi kharab hu  
+Par jitna hu wo tera hu  
+Aur tera hi rahunga 🤞💘
+</p>
+
+<div class="ring">💍</div>
+
+<button onclick="nextPage(4)">Last Page 💌</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+<h1>Will You Forgive Me? 🥺❤️</h1>
+
+<button id="yesBtn" onclick="celebrate()">Forgive Me ❤️</button>
+<button id="noBtn" onmouseover="moveNo()">No 😜</button>
+
+<p style="margin-top:20px;">How do you like it baby? Tell me in message 🤧💗</p>
+</div>
+
+<script>
+function nextPage(pageNumber){
+  var pages=document.getElementsByClassName("page");
+  for(var i=0;i<pages.length;i++){
+    pages[i].classList.remove("active");
+  }
+  document.getElementById("page"+pageNumber).classList.add("active");
+}
+
+/* Floating hearts */
+setInterval(function(){
+  var heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  heart.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},6000);
+},300);
+
+/* Yes button grow */
+var size=20;
+function celebrate(){
+  alert("Yayyyyy 🥺💖 I Love You So Much Prachi ❤️");
+}
+
+function moveNo(){
+  var noBtn=document.getElementById("noBtn");
+  noBtn.style.position="absolute";
+  noBtn.style.top=Math.random()*80+"vh";
+  noBtn.style.left=Math.random()*80+"vw";
+
+  size += 5;
+  document.getElementById("yesBtn").style.fontSize=size+"px";
+}
+</script>
+
+</body>
+</html>
